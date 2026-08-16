@@ -6,6 +6,8 @@ import org.apache.poi.xssf.usermodel.XSSFWorkbook;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.time.LocalDate;
+import java.time.ZoneId;
 import java.io.OutputStream;
 import java.util.*;
 
@@ -48,8 +50,8 @@ public class StateController {
 
             // Store payment amounts by person and payment date.
             // PersonKey (Name|PPS) -> (Date -> Amount)
-            Map<String, Map<String, Double>> personData = new HashMap<>();
-            Set<String> allDates = new TreeSet<>();
+            Map<String, Map<LocalDate, Double>> personData = new HashMap<>();
+            Set<LocalDate> allDates = new TreeSet<>();
 
             Workbook inputWorkbook = WorkbookFactory.create(inputFile.getInputStream());
             Sheet sheet = inputWorkbook.getSheetAt(0);
@@ -60,7 +62,13 @@ public class StateController {
                     continue;
                 }
 
-                String date = row.getCell(4).toString().trim();
+                Cell dateCell = row.getCell(4);
+
+                LocalDate date = dateCell.getDateCellValue()
+                        .toInstant()
+                        .atZone(ZoneId.systemDefault())
+                        .toLocalDate();
+
                 String claimRef = row.getCell(6).toString().trim().split("\\s+")[0];
 
                 if (claimRef.isEmpty()) {
@@ -123,8 +131,9 @@ public class StateController {
             header.createCell(1).setCellValue("PPS");
 
             int col = 2;
-            for (String date : allDates) {
-                header.createCell(col++).setCellValue(date);
+
+            for (LocalDate date : allDates) {
+                header.createCell(col++).setCellValue(date.toString());
             }
 
             // Populate one row per person and place amounts in the appropriate date column.
@@ -138,10 +147,10 @@ public class StateController {
                 row.createCell(0).setCellValue(parts[0]);
                 row.createCell(1).setCellValue(parts[1]);
 
-                Map<String, Double> dateMap = personData.get(personKey);
+                Map<LocalDate, Double> dateMap = personData.get(personKey);
 
                 int colIndex = 2;
-                for (String date : allDates) {
+                for (LocalDate date : allDates) {
                     Double val = dateMap.get(date);
 
                     if (val != null) {
