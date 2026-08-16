@@ -8,6 +8,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.time.LocalDate;
 import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 import java.io.OutputStream;
 import java.util.*;
 
@@ -19,6 +20,9 @@ public class StateController {
         String name;
         String pps;
     }
+
+    DateTimeFormatter dateFormatter =
+            DateTimeFormatter.ofPattern("dd-MM-yyyy");
 
     @PostMapping("/state")
     public void uploadExcel(
@@ -135,7 +139,7 @@ public class StateController {
             int col = 2;
 
             for (LocalDate date : allDates) {
-                header.createCell(col++).setCellValue(date.toString());
+                header.createCell(col++).setCellValue(date.format(dateFormatter));
             }
 
             // Populate one row per person and place amounts in the appropriate date column.
