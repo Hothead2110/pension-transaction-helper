@@ -118,7 +118,9 @@ public class EducationController {
                 String personKey = person.name + "|" + person.payrollRef;
 
                 personData.putIfAbsent(personKey, new HashMap<>());
-                personData.get(personKey).put(date, amount);
+
+                personData.get(personKey)
+                        .merge(date, amount, Double::sum);
 
                 allDates.add(date);
             }
