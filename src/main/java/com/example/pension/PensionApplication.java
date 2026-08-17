@@ -1,13 +1,13 @@
-package com.example.bernadette;
+package com.example.pension;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class BernadetteApplication {
+public class PensionApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(BernadetteApplication.class, args);
+        SpringApplication.run(PensionApplication.class, args);
     }
 
 }

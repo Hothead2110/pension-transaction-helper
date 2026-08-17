@@ -1,4 +1,4 @@
-package com.example.bernadette.controllers;
+package com.example.pension.controllers;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;

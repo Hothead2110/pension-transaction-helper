@@ -1,10 +1,10 @@
-package com.example.bernadette;
+package com.example.pension;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class BernadetteApplicationTests {
+class PensionApplicationTests {
 
     @Test
     void contextLoads() {
