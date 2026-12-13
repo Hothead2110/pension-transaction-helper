@@ -1,47 +1,55 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <title>Pension Helper Application</title>
-    <link rel="stylesheet" href="styles.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pension Transaction Helper</title>
+    <link rel="stylesheet" href="/styles.css" th:href="@{/styles.css}">
 </head>
 <body>
+<main class="workspace">
+    <header class="page-header">
+        <h1>Pension Transaction Helper</h1>
+        <p>Upload a transaction workbook and its matching mapping workbook to download a summary of payments by date.</p>
+    </header>
 
-<h2>Pension Helper Application</h2>
+    <div class="workflows">
+        <section class="workflow" aria-labelledby="state-heading">
+            <header>
+                <h2 id="state-heading">State</h2>
+                <p>The mapping workbook contains claim references, names and PPS numbers.</p>
+            </header>
+            <form action="/pension/state" th:action="@{/pension/state}" method="post" enctype="multipart/form-data">
+                <div class="file-field">
+                    <label for="state-transactions">Transaction workbook</label>
+                    <input type="file" id="state-transactions" name="inputFile" accept=".xls,.xlsx" required>
+                </div>
+                <div class="file-field">
+                    <label for="state-mapping">Mapping workbook</label>
+                    <input type="file" id="state-mapping" name="mappingFile" accept=".xls,.xlsx" required>
+                </div>
+                <button type="submit">Download State summary</button>
+            </form>
+        </section>
 
-<div class="containers">
-    <div class="container">
-        <h3>State</h3>
-
-        <form action="/pension/state" method="post" enctype="multipart/form-data">
-
-            <p><strong>Upload Transaction File</strong></p>
-            <input type="file" name="inputFile" required />
-
-            <p><strong>Upload Mapping File</strong></p>
-            <input type="file" name="mappingFile" required />
-
-            <br><br>
-
-            <button type="submit">Upload & Download</button>
-        </form>
+        <section class="workflow" aria-labelledby="education-heading">
+            <header>
+                <h2 id="education-heading">Education</h2>
+                <p>The mapping workbook contains claim references, names and payroll references.</p>
+            </header>
+            <form action="/pension/education" th:action="@{/pension/education}" method="post" enctype="multipart/form-data">
+                <div class="file-field">
+                    <label for="education-transactions">Transaction workbook</label>
+                    <input type="file" id="education-transactions" name="inputFile" accept=".xls,.xlsx" required>
+                </div>
+                <div class="file-field">
+                    <label for="education-mapping">Mapping workbook</label>
+                    <input type="file" id="education-mapping" name="mappingFile" accept=".xls,.xlsx" required>
+                </div>
+                <button type="submit">Download Education summary</button>
+            </form>
+        </section>
     </div>
-
-    <div class="container">
-        <h3>Education</h3>
-        <form action="/pension/education" method="post" enctype="multipart/form-data">
-
-            <p><strong>Upload Transaction File</strong></p>
-            <input type="file" name="inputFile" required />
-
-            <p><strong>Upload Mapping File</strong></p>
-            <input type="file" name="mappingFile" required />
-
-            <br><br>
-
-            <button type="submit">Upload & Download</button>
-        </form>
-    </div>
-</div>
-
+</main>
 </body>
 </html>

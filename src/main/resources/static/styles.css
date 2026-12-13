@@ -1,30 +1,148 @@
+:root {
+    font-family: system-ui, sans-serif;
+    color: #162e2b;
+    background: #f2f6f4;
+    line-height: 1.5;
+    --muted: #4a615d;
+    --accent: #176253;
+    --accent-hover: #104c40;
+    --border: #c9d8d2;
+}
+
+* {
+    box-sizing: border-box;
+}
+
 body {
-    font-family: Arial,serif;
-    text-align: center;
-    margin-top: 50px;
+    margin: 0;
 }
 
-.container {
-    border: 1px solid #ccc;
-    padding: 20px;
-    width: 400px;
-    margin: auto;
-    border-radius: 10px;
+.workspace {
+    max-width: 68rem;
+    margin-inline: auto;
+    padding: clamp(2.5rem, 8vw, 6rem) clamp(1rem, 5vw, 3rem);
 }
 
-.containers {
+.page-header {
+    margin-block-end: 2rem;
+}
+
+h1,
+h2,
+p {
+    margin: 0;
+}
+
+h1 {
+    max-width: 25ch;
+    font-size: clamp(2rem, 4.5vw, 3.25rem);
+    letter-spacing: -0.035em;
+    line-height: 1.12;
+}
+
+.page-header p {
+    max-width: 58ch;
+    margin-block-start: 0.85rem;
+    font-size: 1.06rem;
+}
+
+p {
+    color: var(--muted);
+}
+
+.workflows {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.workflow {
     display: flex;
-    justify-content: center;
-    gap: 30px;
-    flex-wrap: wrap;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: clamp(1rem, 4vw, 1.75rem);
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 1rem;
 }
 
+.workflow h2 {
+    margin-block-end: 0.35rem;
+    font-size: 1.35rem;
+}
 
-input {
-    margin: 10px 0;
+form {
+    display: grid;
+    gap: 1rem;
+    margin-block-start: auto;
+}
+
+.file-field {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.4rem;
+}
+
+label {
+    font-weight: 650;
+}
+
+input[type="file"] {
+    width: 100%;
+    padding: 0.45rem;
+    border: 1px solid var(--border);
+    border-radius: 0.55rem;
+    background: #f7faf8;
+    color: var(--muted);
+    font: inherit;
+    font-size: 0.875rem;
+}
+
+input::file-selector-button {
+    margin-inline-end: 0.65rem;
+    padding: 0.45rem 0.7rem;
+    border: 0;
+    border-radius: 0.3rem;
+    background: #e0ece7;
+    color: #19493e;
+    font: inherit;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+input::file-selector-button:hover {
+    background: #d3e4dc;
 }
 
 button {
-    padding: 10px 20px;
+    min-height: 2.75rem;
+    margin-block-start: 0.25rem;
+    padding: 0.65rem 1rem;
+    border: 0;
+    border-radius: 0.55rem;
+    background: var(--accent);
+    color: #fff;
+    font: inherit;
+    font-weight: 650;
     cursor: pointer;
+}
+
+button:hover {
+    background: var(--accent-hover);
+}
+
+:is(input, button):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.format-note {
+    margin-block-start: 1rem;
+    font-size: 0.875rem;
+}
+
+@media (max-width: 44rem) {
+    .workflows {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }
